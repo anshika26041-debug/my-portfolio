@@ -8,16 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Theme Toggle (Dark / Light)
   const themeToggle = document.getElementById('themeToggle');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const savedTheme = localStorage.getItem('portfolio-theme');
-
-  if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
-  } else if (!prefersDark) {
-    document.documentElement.setAttribute('data-theme', 'light');
-    updateThemeIcon('light');
-  }
+  document.documentElement.setAttribute('data-theme', 'dark');
+  updateThemeIcon('dark');
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
@@ -108,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, observerOptions);
 
-  document.querySelectorAll('.achievement-card, .creative-card, .about-card, .timeline-content, .skill-category').forEach(el => {
+  document.querySelectorAll('.achievement-card, .creative-card, .about-card, .timeline-content, .skill-category, .contact-wrapper').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
@@ -124,6 +116,129 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   `;
   document.head.appendChild(styleSheet);
+
+  // 7. 3D achievement stage
+  const stageCards = Array.from(document.querySelectorAll('.stage-card'));
+  const stageDots = Array.from(document.querySelectorAll('.stage-dot'));
+  const stagePrev = document.getElementById('stagePrev');
+  const stageNext = document.getElementById('stageNext');
+  const achievementStage = document.getElementById('achievementStage');
+  let activeStageIndex = 0;
+
+  function renderAchievementStage(index) {
+    activeStageIndex = (index + stageCards.length) % stageCards.length;
+
+    stageCards.forEach((card, cardIndex) => {
+      let distance = cardIndex - activeStageIndex;
+      if (distance > stageCards.length / 2) distance -= stageCards.length;
+      if (distance < -stageCards.length / 2) distance += stageCards.length;
+
+      const absoluteDistance = Math.abs(distance);
+      card.classList.toggle('stage-card-active', distance === 0);
+      card.style.setProperty('--x', `${distance * 230}px`);
+      card.style.setProperty('--z', `${absoluteDistance === 0 ? 120 : -80 - absoluteDistance * 80}px`);
+      card.style.setProperty('--ry', `${distance * -23}deg`);
+      card.style.setProperty('--scale', `${Math.max(0.58, 1 - absoluteDistance * 0.16)}`);
+      card.style.setProperty('--opacity', `${absoluteDistance === 0 ? 1 : Math.max(0.12, 0.62 - absoluteDistance * 0.18)}`);
+      card.style.setProperty('--blur', `${Math.max(0, absoluteDistance - 1) * 1.8}px`);
+      card.style.zIndex = String(10 - absoluteDistance);
+    });
+
+    stageDots.forEach((dot, dotIndex) => {
+      dot.classList.toggle('active', dotIndex === activeStageIndex);
+    });
+  }
+
+  if (stageCards.length) {
+    renderAchievementStage(0);
+    stagePrev?.addEventListener('click', () => renderAchievementStage(activeStageIndex - 1));
+    stageNext?.addEventListener('click', () => renderAchievementStage(activeStageIndex + 1));
+    stageDots.forEach(dot => {
+      dot.addEventListener('click', () => renderAchievementStage(Number(dot.dataset.index)));
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.setInterval(() => {
+        if (!document.hidden) renderAchievementStage(activeStageIndex + 1);
+      }, 4600);
+    }
+
+    achievementStage?.addEventListener('mousemove', event => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const bounds = achievementStage.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      achievementStage.style.transform = `rotateY(${x * 5}deg) rotateX(${y * -4}deg)`;
+    });
+
+    achievementStage?.addEventListener('mouseleave', () => {
+      achievementStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  // 8. Cursor spotlight and hero parallax
+  const heroSection = document.querySelector('.hero-section');
+  const heroContent = document.querySelector('.hero-content');
+  const heroVisual = document.querySelector('.hero-visual');
+
+  window.addEventListener('pointermove', event => {
+    document.documentElement.style.setProperty('--cursor-x', `${event.clientX}px`);
+    document.documentElement.style.setProperty('--cursor-y', `${event.clientY}px`);
+
+    if (!heroSection || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bounds = heroSection.getBoundingClientRect();
+    if (event.clientY > bounds.bottom || event.clientY < bounds.top) return;
+
+    const x = event.clientX / window.innerWidth - 0.5;
+    const y = event.clientY / window.innerHeight - 0.5;
+    heroContent?.style.setProperty('transform', `translate3d(${x * -8}px, ${y * -5}px, 30px)`);
+    heroVisual?.style.setProperty('transform', `translate3d(${x * 14}px, ${y * 10}px, 55px) rotateY(${x * 3}deg)`);
+  });
+
+  // 9. Ambient particle field
+  const canvas = document.getElementById('particleField');
+  const context = canvas?.getContext('2d');
+  if (canvas && context && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let particles = [];
+
+    function resizeParticles() {
+      canvas.width = window.innerWidth * window.devicePixelRatio;
+      canvas.height = window.innerHeight * window.devicePixelRatio;
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      context.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      particles = Array.from({ length: Math.min(55, Math.floor(window.innerWidth / 24)) }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        radius: Math.random() * 1.2 + 0.25,
+        vx: (Math.random() - 0.5) * 0.12,
+        vy: (Math.random() - 0.5) * 0.12,
+        alpha: Math.random() * 0.42 + 0.08
+      }));
+    }
+
+    function drawParticles() {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const particle of particles) {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        if (particle.x < -10) particle.x = window.innerWidth + 10;
+        if (particle.x > window.innerWidth + 10) particle.x = -10;
+        if (particle.y < -10) particle.y = window.innerHeight + 10;
+        if (particle.y > window.innerHeight + 10) particle.y = -10;
+
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(165, 180, 252, ${particle.alpha})`;
+        context.fill();
+      }
+      window.requestAnimationFrame(drawParticles);
+    }
+
+    resizeParticles();
+    drawParticles();
+    window.addEventListener('resize', resizeParticles);
+  }
 });
 
 // Form submit helper

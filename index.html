@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anshika | Portfolio - CS Undergrad & Author</title>
-  <meta name="description" content="Portfolio of Anshika - Computer Science Undergraduate at Newton School of Technology, 2x Published Author, SIH National Finalist, and Athlete." />
+  <meta name="description" content="Portfolio of Anshika - Computer Science Undergraduate at Newton School of Technology, 2x Published Author, SIH National Contender, Athlete, and Artist." />
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <canvas id="particleField" class="particle-field" aria-hidden="true"></canvas>
   <!-- Ambient background glow elements -->
   <div class="glow-sphere sphere-1"></div>
   <div class="glow-sphere sphere-2"></div>
@@ -65,12 +66,12 @@
         
         <p class="hero-subtitle">
           B.Tech Computer Science student at <strong>Newton School of Technology (Rishihood University)</strong>. 
-          Smart India Hackathon national contender, 2-time published author, state-level netball athlete, and artist bringing analytical rigor and creative vision together.
+          Smart India Hackathon national contender, 2-time published author, inter-school netball athlete, and artist bringing analytical rigor and creative vision together.
         </p>
 
         <div class="hero-tags">
           <span class="tag"><i class="fa-solid fa-laptop-code"></i> CS Undergrad</span>
-          <span class="tag"><i class="fa-solid fa-trophy"></i> SIH National Finalist</span>
+          <span class="tag"><i class="fa-solid fa-trophy"></i> SIH National Contender</span>
           <span class="tag"><i class="fa-solid fa-book-open"></i> 2x Published Author</span>
           <span class="tag"><i class="fa-solid fa-medal"></i> Athlete & Artist</span>
         </div>
@@ -124,7 +125,7 @@
             </div>
             <div class="mini-stat">
               <span class="stat-number">Multiple</span>
-              <span class="stat-label">Art Awards</span>
+              <span class="stat-label">Creative Arts</span>
             </div>
           </div>
         </div>
@@ -139,7 +140,7 @@
         <i class="fa-solid fa-code-branch stat-icon"></i>
         <div class="stat-info">
           <h3>SIH '24</h3>
-          <p>National Finalist (Competing with top IITs)</p>
+          <p>National finale contender</p>
         </div>
       </div>
       <div class="stat-item">
@@ -152,15 +153,15 @@
       <div class="stat-item">
         <i class="fa-solid fa-volleyball stat-icon"></i>
         <div class="stat-info">
-          <h3>Inter-State Nominee</h3>
-          <p>Netball Inter-School Athlete</p>
+          <h3>Inter-School</h3>
+          <p>Netball athlete & interstate opportunity</p>
         </div>
       </div>
       <div class="stat-item">
         <i class="fa-solid fa-palette stat-icon"></i>
         <div class="stat-info">
           <h3>Fine Arts</h3>
-          <p>Multi-competition Award Winner</p>
+          <p>Drawing, painting & craft</p>
         </div>
       </div>
     </div>
@@ -213,8 +214,72 @@
       <div class="section-header">
         <span class="section-tag">Competitions & Hackathons</span>
         <h2 class="section-title">Milestones in Tech & Beyond</h2>
-        <p class="section-subtitle">Challenging the status quo and competing at the highest tiers.</p>
+        <p class="section-subtitle">Building, competing, creating, and learning beyond the classroom.</p>
         <div class="section-divider"></div>
+      </div>
+
+      <div class="achievement-showcase" aria-label="3D achievement showcase">
+        <div class="showcase-orb">
+          <span class="orb-ring ring-a"></span>
+          <span class="orb-ring ring-b"></span>
+          <span class="orb-core">A</span>
+        </div>
+        <div class="showcase-stage" id="achievementStage" aria-live="off">
+          <article class="stage-card stage-card-active" data-index="0">
+            <span class="stage-number">01</span>
+            <div class="stage-icon"><i class="fa-solid fa-fire"></i></div>
+            <p>National Innovation</p>
+            <h3>Smart India<br />Hackathon</h3>
+            <span class="stage-status">Finale stage · Result pending</span>
+          </article>
+          <article class="stage-card" data-index="1">
+            <span class="stage-number">02</span>
+            <div class="stage-icon"><i class="fa-solid fa-volleyball"></i></div>
+            <p>Netball</p>
+            <h3>Inter-School<br />Athlete</h3>
+            <span class="stage-status">Inter-State opportunity earned</span>
+          </article>
+          <article class="stage-card" data-index="2">
+            <span class="stage-number">03</span>
+            <div class="stage-icon"><i class="fa-solid fa-book-open"></i></div>
+            <p>Published Author</p>
+            <h3>Two Books<br />Published</h3>
+            <span class="stage-status">Class 10 &amp; 12 milestones</span>
+          </article>
+          <article class="stage-card" data-index="3">
+            <span class="stage-number">04</span>
+            <div class="stage-icon"><i class="fa-solid fa-palette"></i></div>
+            <p>Visual Arts</p>
+            <h3>Drawing &amp;<br />Art &amp; Craft</h3>
+            <span class="stage-status">Creative practice</span>
+          </article>
+          <article class="stage-card" data-index="4">
+            <span class="stage-number">05</span>
+            <div class="stage-icon"><i class="fa-solid fa-compass"></i></div>
+            <p>Challenge</p>
+            <h3>Hack the<br />Hunt</h3>
+            <span class="stage-status">Best effort · Lasting lessons</span>
+          </article>
+          <article class="stage-card" data-index="5">
+            <span class="stage-number">06</span>
+            <div class="stage-icon"><i class="fa-solid fa-people-group"></i></div>
+            <p>Campus life</p>
+            <h3>Student<br />Communities</h3>
+            <span class="stage-status">Curiosity grows together</span>
+          </article>
+        </div>
+        <div class="stage-controls">
+          <button class="stage-arrow" id="stagePrev" aria-label="Previous achievement"><i class="fa-solid fa-arrow-left"></i></button>
+          <div class="stage-dots" aria-label="Achievement navigation">
+            <button class="stage-dot active" data-index="0" aria-label="Smart India Hackathon"></button>
+            <button class="stage-dot" data-index="1" aria-label="Netball"></button>
+            <button class="stage-dot" data-index="2" aria-label="Published books"></button>
+            <button class="stage-dot" data-index="3" aria-label="Arts"></button>
+            <button class="stage-dot" data-index="4" aria-label="Hack the Hunt"></button>
+            <button class="stage-dot" data-index="5" aria-label="Student communities"></button>
+          </div>
+          <button class="stage-arrow" id="stageNext" aria-label="Next achievement"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
       </div>
 
       <div class="achievements-grid">
@@ -225,15 +290,15 @@
             <div class="achieve-icon"><i class="fa-solid fa-fire"></i></div>
             <div class="achieve-meta">
               <h3>Smart India Hackathon (SIH)</h3>
-              <span class="achieve-sub">National Round Finalist</span>
+              <span class="achieve-sub">National Finale Contender</span>
             </div>
           </div>
           <p class="achieve-desc">
-            Earned selection for the prestigious national rounds of Smart India Hackathon — India's biggest open innovation model. 
-            Competing shoulder-to-shoulder with top tier collegiate teams across the country, including teams from premier IITs.
+            Advanced through multiple rounds of Smart India Hackathon, India's national innovation challenge,
+            and is now competing in the final stage. The finale result is still pending.
           </p>
           <div class="achieve-tags">
-            <span>National Finalist</span>
+            <span>National Contender</span>
             <span>Problem Solving</span>
             <span>Innovation</span>
             <span>Team Collaboration</span>
@@ -266,17 +331,59 @@
             <div class="achieve-icon"><i class="fa-solid fa-trophy"></i></div>
             <div class="achieve-meta">
               <h3>Netball Championship</h3>
-              <span class="achieve-sub">Inter-School &amp; Inter-State Selection</span>
+              <span class="achieve-sub">Inter-School &amp; Inter-State Opportunity</span>
             </div>
           </div>
           <p class="achieve-desc">
-            Competed in high-energy Netball tournaments at the inter-school level, showcasing athletic prowess and on-court leadership. 
-            Earned a prestigious selection for the Inter-State Championship representation.
+            Represented the inter-school level in netball and demonstrated athletic commitment and team leadership.
+            Earned an opportunity to compete at the interstate level, but could not participate due to network issues.
           </p>
           <div class="achieve-tags">
             <span>Inter-School</span>
-            <span>State Selection</span>
+            <span>Inter-State Opportunity</span>
             <span>Team Leadership</span>
+          </div>
+        </div>
+
+        <!-- Participation Card -->
+        <div class="achievement-card hunt-card">
+          <div class="achieve-header">
+            <div class="achieve-icon"><i class="fa-solid fa-compass"></i></div>
+            <div class="achieve-meta">
+              <h3>Hack the Hunt</h3>
+              <span class="achieve-sub">Challenge accepted · Lessons carried forward</span>
+            </div>
+          </div>
+          <p class="achieve-desc">
+            <strong class="story-lead">I showed up ready to give it my best.</strong>
+            Hack the Hunt put curiosity, teamwork, and thinking on my feet to the test—and left me
+            with lessons I’ll carry into the next challenge.
+          </p>
+          <div class="achieve-tags">
+            <span>Curiosity</span>
+            <span>Teamwork</span>
+            <span>Takeaways that last</span>
+          </div>
+        </div>
+
+        <!-- Community Card -->
+        <div class="achievement-card community-card">
+          <div class="achieve-header">
+            <div class="achieve-icon"><i class="fa-solid fa-users-rectangle"></i></div>
+            <div class="achieve-meta">
+              <h3>Campus Communities</h3>
+              <span class="achieve-sub">Ideas grow better together</span>
+            </div>
+          </div>
+          <p class="achieve-desc">
+            <strong class="story-lead">A campus is more than a classroom.</strong>
+            Student clubs and innovation communities bring curious people together to exchange ideas,
+            explore new interests, and learn from one another.
+          </p>
+          <div class="achieve-tags">
+            <span>Shared curiosity</span>
+            <span>New perspectives</span>
+            <span>Learning together</span>
           </div>
         </div>
       </div>
@@ -298,44 +405,44 @@
         <div class="creative-card">
           <div class="book-badge">Authored in Class 10</div>
           <div class="creative-icon"><i class="fa-solid fa-book"></i></div>
-          <h3>Published Book I</h3>
+          <h3>Graduation Day</h3>
           <span class="creative-date">Secondary School Milestone</span>
           <p>
             Penned and published my debut book at a young age while balancing rigorous 10th-grade academics. 
             A testament to early dedication, structured storytelling, and literary perseverance.
           </p>
-          <div class="card-footer-pill">
-            <i class="fa-solid fa-circle-check"></i> Published Work
-          </div>
+          <a class="card-footer-pill" href="https://www.bribooks.com/bookstore/graduation-day-647055dc56923/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Published Book
+          </a>
         </div>
 
         <!-- Book 2 -->
         <div class="creative-card">
           <div class="book-badge">Authored in Class 12</div>
           <div class="creative-icon"><i class="fa-solid fa-feather-pointed"></i></div>
-          <h3>Published Book II</h3>
+          <h3>Institutional Hostages</h3>
           <span class="creative-date">Senior Secondary Milestone</span>
           <p>
-            Authored my second published work during high school. Expanded my creative repertoire, dealing with mature themes, 
-            articulate narrative design, and editorial craftsmanship.
+            Published <em>Institutional Hostages: Trapped Between CBSE and NTA</em> during the senior
+            secondary stage, combining personal insight with thoughtful observation and articulate writing.
           </p>
-          <div class="card-footer-pill">
-            <i class="fa-solid fa-circle-check"></i> Published Work
-          </div>
+          <a class="card-footer-pill" href="https://www.bribooks.com/bookstore/institutional-hostages-by-anshika-singla/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Published Book
+          </a>
         </div>
 
         <!-- Fine Arts & Painting -->
         <div class="creative-card">
-          <div class="book-badge">Multiple Wins</div>
+          <div class="book-badge">Personal Pursuit</div>
           <div class="creative-icon"><i class="fa-solid fa-palette"></i></div>
           <h3>Drawing &amp; Painting</h3>
           <span class="creative-date">Artistic Pursuits</span>
           <p>
-            Winner of multiple inter-school and regional competitions in drawing, sketch work, and painting. 
-            This visual and spatial sensibility strongly enriches my approach to UI/UX and product design.
+            Drawing, painting, and art and craft are creative outlets that sharpen observation,
+            visual thinking, and detail. This artistic perspective complements an interest in technology and design.
           </p>
           <div class="card-footer-pill">
-            <i class="fa-solid fa-award"></i> Multi-Competition Winner
+            <i class="fa-solid fa-paintbrush"></i> Creative Practice
           </div>
         </div>
       </div>
@@ -377,7 +484,7 @@
             <span class="timeline-location"><i class="fa-solid fa-location-dot"></i> Bathinda, Punjab</span>
             <p>
               Completed comprehensive schooling with strong academic achievements. Authored two published books 
-              during 10th and 12th grades, competed in Netball at inter-school levels, and won several fine arts contests.
+              during 10th and 12th grades, competed in Netball at inter-school levels, and developed a sustained interest in drawing and art and craft.
             </p>
           </div>
         </div>
